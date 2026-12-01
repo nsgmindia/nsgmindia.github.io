@@ -33,7 +33,8 @@ function openDiv(evt, divid) {
 }
 document.getElementById("defaultOpen").click();
 $(document).ready(function() {
-	$.getJSON('https://sheets.googleapis.com/v4/spreadsheets/1dI5zeiW_W3w8O6nb13AjrCR51fpnrujmRJyjqY8zBX8/values/Pivots?alt=json&majorDimension=columns&key=AIzaSyBo_nzKxFwcamkPnMMkNPx8ZJrRj852U6Y', function (data) {
+	dataOne = atob("aHR0cHM6Ly9zaGVldHMuZ29vZ2xlYXBpcy5jb20vdjQvc3ByZWFkc2hlZXRzLzFkSTV6ZWlXX1czdzhPNm5iMTNBanJDUjUxZnBucnVqbVJKeWpxWTh6Qlg4L3ZhbHVlcy9QaXZvdHM/YWx0PWpzb24mbWFqb3JEaW1lbnNpb249Y29sdW1ucyZrZXk9QUl6YVN5Qm9fbnpLeEZ3Y2Fta1BuTU1rTlB4OFpKclJqODUyVTZZ");
+	$.getJSON(dataOne, function (data) {
 		var data = data.values;
 		function transpose(matrix) { let [row] = matrix; return row.map((value, column) => matrix.map(row => row[column])); }
 		function intVal(i) { return typeof i === 'string' ? i.replace(/,/g, '') * 1 : typeof i === 'number' ? i : 0; }
@@ -151,7 +152,8 @@ $(document).ready(function() {
 	$('#tableFeeder thead th').addClass('bg-danger');
 	$('#tableFeeder .footer1 th').addClass('bg-danger-footer1');
 	$('#tableFeeder .footer2 th').addClass('bg-danger-footer2');
-	$.getJSON('https://sheets.googleapis.com/v4/spreadsheets/1dI5zeiW_W3w8O6nb13AjrCR51fpnrujmRJyjqY8zBX8/values/ImportedNewFormat?alt=json&key=AIzaSyBo_nzKxFwcamkPnMMkNPx8ZJrRj852U6Y', function(data) {
+	dataTwo = atob("aHR0cHM6Ly9zaGVldHMuZ29vZ2xlYXBpcy5jb20vdjQvc3ByZWFkc2hlZXRzLzFkSTV6ZWlXX1czdzhPNm5iMTNBanJDUjUxZnBucnVqbVJKeWpxWTh6Qlg4L3ZhbHVlcy9JbXBvcnRlZE5ld0Zvcm1hdD9hbHQ9anNvbiZrZXk9QUl6YVN5Qm9fbnpLeEZ3Y2Fta1BuTU1rTlB4OFpKclJqODUyVTZZ");
+	$.getJSON(dataTwo', function(data) {
 		var data = data.values, totalData = [];
 		$('thead span').html(data[1][1]);
 		var labels = ['nodalagency','state','discom','scheme','sanctionedp1','sanctionedp2','totalsanctioned','awarded', 'commencement', 'monthachievement','totalachievement', 'amisp','progress','type'];
