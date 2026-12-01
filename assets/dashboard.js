@@ -33,7 +33,7 @@ function openDiv(evt, divid) {
 }
 document.getElementById("defaultOpen").click();
 $(document).ready(function() {
-	dataOne = atob("aHR0cHM6Ly9zaGVldHMuZ29vZ2xlYXBpcy5jb20vdjQvc3ByZWFkc2hlZXRzLzFkSTV6ZWlXX1czdzhPNm5iMTNBanJDUjUxZnBucnVqbVJKeWpxWTh6Qlg4L3ZhbHVlcy9QaXZvdHM/YWx0PWpzb24mbWFqb3JEaW1lbnNpb249Y29sdW1ucyZrZXk9QUl6YVN5Qm9fbnpLeEZ3Y2Fta1BuTU1rTlB4OFpKclJqODUyVTZZ");
+	var dataOne = atob("aHR0cHM6Ly9zaGVldHMuZ29vZ2xlYXBpcy5jb20vdjQvc3ByZWFkc2hlZXRzLzFkSTV6ZWlXX1czdzhPNm5iMTNBanJDUjUxZnBucnVqbVJKeWpxWTh6Qlg4L3ZhbHVlcy9QaXZvdHM/YWx0PWpzb24mbWFqb3JEaW1lbnNpb249Y29sdW1ucyZrZXk9QUl6YVN5Qm9fbnpLeEZ3Y2Fta1BuTU1rTlB4OFpKclJqODUyVTZZ");
 	$.getJSON(dataOne, function (data) {
 		var data = data.values;
 		function transpose(matrix) { let [row] = matrix; return row.map((value, column) => matrix.map(row => row[column])); }
@@ -152,7 +152,7 @@ $(document).ready(function() {
 	$('#tableFeeder thead th').addClass('bg-danger');
 	$('#tableFeeder .footer1 th').addClass('bg-danger-footer1');
 	$('#tableFeeder .footer2 th').addClass('bg-danger-footer2');
-	dataTwo = atob("aHR0cHM6Ly9zaGVldHMuZ29vZ2xlYXBpcy5jb20vdjQvc3ByZWFkc2hlZXRzLzFkSTV6ZWlXX1czdzhPNm5iMTNBanJDUjUxZnBucnVqbVJKeWpxWTh6Qlg4L3ZhbHVlcy9JbXBvcnRlZE5ld0Zvcm1hdD9hbHQ9anNvbiZrZXk9QUl6YVN5Qm9fbnpLeEZ3Y2Fta1BuTU1rTlB4OFpKclJqODUyVTZZ");
+	var dataTwo = atob("aHR0cHM6Ly9zaGVldHMuZ29vZ2xlYXBpcy5jb20vdjQvc3ByZWFkc2hlZXRzLzFkSTV6ZWlXX1czdzhPNm5iMTNBanJDUjUxZnBucnVqbVJKeWpxWTh6Qlg4L3ZhbHVlcy9JbXBvcnRlZE5ld0Zvcm1hdD9hbHQ9anNvbiZrZXk9QUl6YVN5Qm9fbnpLeEZ3Y2Fta1BuTU1rTlB4OFpKclJqODUyVTZZ");
 	$.getJSON(dataTwo', function(data) {
 		var data = data.values, totalData = [];
 		$('thead span').html(data[1][1]);
