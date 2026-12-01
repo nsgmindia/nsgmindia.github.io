@@ -153,7 +153,7 @@ $(document).ready(function() {
 	$('#tableFeeder .footer1 th').addClass('bg-danger-footer1');
 	$('#tableFeeder .footer2 th').addClass('bg-danger-footer2');
 	var dataTwo = atob("aHR0cHM6Ly9zaGVldHMuZ29vZ2xlYXBpcy5jb20vdjQvc3ByZWFkc2hlZXRzLzFkSTV6ZWlXX1czdzhPNm5iMTNBanJDUjUxZnBucnVqbVJKeWpxWTh6Qlg4L3ZhbHVlcy9JbXBvcnRlZE5ld0Zvcm1hdD9hbHQ9anNvbiZrZXk9QUl6YVN5Qm9fbnpLeEZ3Y2Fta1BuTU1rTlB4OFpKclJqODUyVTZZ");
-	$.getJSON(dataTwo', function(data) {
+	$.getJSON(dataTwo, function(data) {
 		var data = data.values, totalData = [];
 		$('thead span').html(data[1][1]);
 		var labels = ['nodalagency','state','discom','scheme','sanctionedp1','sanctionedp2','totalsanctioned','awarded', 'commencement', 'monthachievement','totalachievement', 'amisp','progress','type'];
