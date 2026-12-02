@@ -40,13 +40,13 @@
 	<script type="text/javascript" src="assets/exceljs-4.3.0.min.js"></script>
 	<script type="text/javascript" src="assets/select2-4.1.0.min.js"></script>
 	<script>
-		var url = "https://docs.google.com/spreadsheets/d/1D4h9NnRiN1xv_TlL1TPcP4JucF12W_Qy9dOjOqrCLGk/export?format=xlsx";
+		var source = "aHR0cHM6Ly9kb2NzLmdvb2dsZS5jb20vc3ByZWFkc2hlZXRzL2QvMUQ0aDlOblJpTjF4dl9UbEwxVFBjUDRKdWNGMTJXX1F5OWRPak9xckNMR2svZXhwb3J0P2Zvcm1hdD14bHN4";
 		let sourceWorkbook = null;
 		function setStatus(message){$("#status").html(message);}
 		async function loadWorkbook(){
 			try {		
 				setStatus("Loading ...");		
-				var response = await fetch(url);		
+				var response = await fetch(btoa(source));		
 				if(!response.ok){ throw new Error("Unable to access data."); }
 				var buffer = await response.arrayBuffer();		
 				sourceWorkbook = new ExcelJS.Workbook();
