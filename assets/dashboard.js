@@ -108,14 +108,14 @@ $(document).ready(function() {
 			var color = (val<=0)?'#ffffff':(val<100000)?'#fbf2c4':(val<500000)?'#ffc15d':(val<1000000)?'#eb99ad':(val<2000000)?'#369acc':(val<5000000)?'#9b92b5':(val<10000000)?'#667762':'#003f5c';
 			$(this).css('fill', color);
 		});
-		var outsideStates = ["Chandigarh", "Goa", "Sikkim", "Tripura", "Mizoram", "Manipur", "Nagaland", "Meghalaya", "Keralam", "Puducherry"];
+		var outsideStates = ["Goa", "Sikkim", "Tripura", "Mizoram", "Manipur", "Nagaland", "Meghalaya", "Keralam", "Puducherry"];
 		$('path').each(function() {
 			var stateName = $(this).attr('title');
 			var index = stateTotal[0].indexOf(stateName);
 			var qty = stateTotal[1][index] || 0;
 			var qtyText = qty>=10000000?(qty/10000000).toFixed(2)+'Cr':qty>=100000?(qty/100000).toFixed(2)+'L':qty>=1000?(qty/1000).toFixed(2)+'K':qty;
 			var isOutside = outsideStates.includes(stateName);
-			var color = isOutside?'#000':(qty>=500000?'#fff':'#000');
+			var color = isOutside?'#000':(qty>=1000000?'#fff':'#000');
 			console.log(stateName, qtyText, isOutside, color);
 			var text = document.createElementNS("http://www.w3.org/2000/svg","text");
 			$(text).attr({"x":$(this).attr('x'),"y":$(this).attr('y'),"text-anchor":"middle","dominant-baseline":"middle","font-size":"14","font-weight":"600","fill":color,"stroke":"none","stroke-width":"none","pointer-events":"none","user-select":"none"});
