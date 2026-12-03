@@ -114,11 +114,10 @@ $(document).ready(function() {
 			var index = stateTotal[0].indexOf(stateName);
 			var qty = stateTotal[1][index] || 0;
 			var qtyText = qty>=10000000?(qty/10000000).toFixed(2)+'Cr':qty>=100000?(qty/100000).toFixed(2)+'L':qty>=1000?(qty/1000).toFixed(2)+'K':qty;
-			var isOutside = outsideStates.includes(stateName) || $(this).attr('data-outside') === 'true';
+			var isOutside = outsideStates.includes(stateName);
 			var color = isOutside?'#000':(qty>=500000?'#fff':'#000');
-			// var [qtyText,color] = qty>=10000000?[(qty/10000000).toFixed(2)+'Cr','#fff']:qty>=100000?[(qty/100000).toFixed(2)+'L','#fff']:qty>=1000?[(qty/1000).toFixed(2)+'K','#000']:[qty,'#000'];
 			var text = document.createElementNS("http://www.w3.org/2000/svg","text");
-			$(text).attr({"x":$(this).attr('x'),"y":$(this).attr('y'),"text-anchor":"middle","dominant-baseline":"middle","font-size":"14","font-weight":"600","fill":color,"pointer-events":"none","user-select":"none"});
+			$(text).attr({"x":$(this).attr('x'),"y":$(this).attr('y'),"text-anchor":"middle","dominant-baseline":"middle","font-size":"14","font-weight":"600","fill":color,"stroke":"none","stroke-width":"none","pointer-events":"none","user-select":"none"});
 			text.textContent = qtyText;
 			$('#mapIndia').append(text);
 		});
