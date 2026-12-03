@@ -46,7 +46,7 @@
 		async function loadWorkbook(){
 			try {		
 				setStatus("Loading ...");		
-				var response = await fetch(btoa(source));		
+				var response = await fetch(atob(source));		
 				if(!response.ok){ throw new Error("Unable to access data."); }
 				var buffer = await response.arrayBuffer();		
 				sourceWorkbook = new ExcelJS.Workbook();
