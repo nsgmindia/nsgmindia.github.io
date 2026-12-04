@@ -84,7 +84,7 @@
 			}
 			try {
 				setStatus("Generating Workbook...");
-				var response = await fetch(url);
+				var response = await fetch(atob(source));
 				var buffer = await response.arrayBuffer();
 				var exportWorkbook = new ExcelJS.Workbook();
 				await exportWorkbook.xlsx.load(buffer);
