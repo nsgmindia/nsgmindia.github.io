@@ -12,9 +12,9 @@
 </head>
 <body>
 	<div id="redirect-overlay">
-		<div class="redirect-card">
-			<h2>Let’s Start from the Beginning</h2>
-			<h3>This page works best when you enter through the home page. Taking you in 3 seconds ...</h3>
+		<div class="redirect-card flex-row">
+			<h2>Whoa, Seems Like You Skipped Ahead</h2>
+			<h3>This page works best when you enter through the home page. Taking you home in 3 seconds ...</h3>
 			<a href="index.html" class="redirect-btn">Take Me Home</a>
 		</div>
 	</div>
@@ -50,12 +50,18 @@
 	<script type="text/javascript" src="assets/exceljs-4.3.0.min.js"></script>
 	<script type="text/javascript" src="assets/select2-4.1.0.min.js"></script>
 	<script>
-		if (sessionStorage.getItem("mainpage") === "true") {
-			document.getElementById("main-content").style.display = "block";
-		} else {
-			document.getElementById("redirect-overlay").style.display = "flex";
-			setTimeout(function () { window.location.replace("index.html"); }, 3000);
-		}
+		$(document).ready(function () {
+			const allowedTime = localStorage.getItem("allowPastData");
+			const isValid = allowedTime && (Date.now() - Number(allowedTime) < 5000);
+			localStorage.removeItem("allowPastData");
+			if (isValid) {
+				$("#redirect-overlay").hide();
+				$("#main-content").fadeIn(200);
+			} else {
+				$("#main-content").hide();
+				$("#redirect-overlay").css("display", "flex").hide().fadeIn(200);
+				setTimeout(function () { window.location.replace("/"); }, 3000); }
+		});
 		var source = "aHR0cHM6Ly9kb2NzLmdvb2dsZS5jb20vc3ByZWFkc2hlZXRzL2QvMUQ0aDlOblJpTjF4dl9UbEwxVFBjUDRKdWNGMTJXX1F5OWRPak9xckNMR2svZXhwb3J0P2Zvcm1hdD14bHN4";
 		let sourceWorkbook = null;
 		function setStatus(message){$("#status").html(message);}
