@@ -78,6 +78,7 @@
 				sourceWorkbook = new ExcelJS.Workbook();
 				await sourceWorkbook.xlsx.load(buffer);
 				populateMonths();
+				setStatus("");
 			} catch(error) { console.error(error); setStatus("Error loading data."); }
 		}
 		function populateMonths(){		
