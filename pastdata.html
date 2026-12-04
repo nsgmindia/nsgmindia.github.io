@@ -106,7 +106,7 @@
 				return;
 			}
 			try {
-				setStatus("Generating Workbook...");
+				setStatus("Generating Data File ...");
 				var response = await fetch(atob(source));
 				var buffer = await response.arrayBuffer();
 				var exportWorkbook = new ExcelJS.Workbook();
