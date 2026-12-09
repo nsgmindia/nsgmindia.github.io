@@ -54,7 +54,7 @@ path:hover { fill: #2563eb !important; cursor: pointer; filter: drop-shadow(0 0 
 .infoBox { position: absolute; pointer-events:none; max-width: 400px; background: #fff; font-size: 12px; padding: 10px; border-radius: 10px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2); display: none; z-index: 99; }
 .abbr { text-align: center; font-size: 12px; margin: auto 20px; }
 table { font-size: 11px; }
-td, th { padding: 2px !important; }
+td, th { padding: 2px !important; font-variant-numeric: tabular-nums; }
 .table-container { display: flex; gap: 5px; width: 100%; margin: 5px auto; }
 .table-card { flex: 1; min-width: 0; margin: 1px; }
 .right-card { border-left: 1px solid gray; padding-left: 5px; }
