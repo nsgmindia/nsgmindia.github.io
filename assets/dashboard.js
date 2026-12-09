@@ -84,7 +84,7 @@ $(document).ready(function() {
 				var api = this.api();
 				var sanctioned = api.column(1).data().reduce(function (a, b) { return intVal(a) + intVal(b); }, 0);
 				var installed = api.column(2).data().reduce(function (a, b) { return intVal(a) + intVal(b); }, 0);
-				$('#'+e+' tfoot').html('<tr><th>Grand Total</th><th>'+sanctioned.toLocaleString('en-IN')+'</th><th>'+installed.toLocaleString('en-IN')+'</th></tr>');
+				$('#'+e+' tfoot').html('<tr><th>Total</th><th>'+sanctioned.toLocaleString('en-IN')+'</th><th>'+installed.toLocaleString('en-IN')+'</th></tr>');
 			}});
 		});
 		Chart.defaults.font.family = "'Montserrat', Arial, sans-serif";
