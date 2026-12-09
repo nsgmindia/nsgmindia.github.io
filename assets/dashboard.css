@@ -1,5 +1,5 @@
 @import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap');
-body { font-family: Montserrat, Arial, sans-serif; background: linear-gradient(135deg, #eef4ff, #f8fbff); margin: auto; max-width: 1600px; padding: 20px; color: #1f2937; }
+body { font-family: Montserrat, Arial, sans-serif; background: linear-gradient(135deg, #eef4ff, #f8fbff); margin: auto; max-width: 1600px; padding: 20px; color: #1f2937; font-variant-numeric: tabular-nums; }
 .header { background: linear-gradient(135deg, #6d28d9, #10b981); width: 100%; color:#fff; text-align: center; font-size: 28px; font-weight:bolder; border-radius:18px; padding:10px; box-shadow:0 8px 24px rgba(37,99,235,0.25); border:1px solid rgba(255,255,255,0.15); }
 #share { position: fixed; right: 30px; z-index: 10; top: 35px; cursor: pointer; }
 #share .icon { margin: 0; width: 25px; }
@@ -54,7 +54,7 @@ path:hover { fill: #2563eb !important; cursor: pointer; filter: drop-shadow(0 0 
 .infoBox { position: absolute; pointer-events:none; max-width: 400px; background: #fff; font-size: 12px; padding: 10px; border-radius: 10px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2); display: none; z-index: 99; }
 .abbr { text-align: center; font-size: 12px; margin: auto 20px; }
 table { font-size: 11px; }
-td, th { padding: 2px !important; font-variant-numeric: tabular-nums; }
+td, th { padding: 2px !important; }
 .table-container { display: flex; gap: 5px; width: 100%; margin: 5px auto; }
 .table-card { flex: 1; min-width: 0; margin: 1px; }
 .right-card { border-left: 1px solid gray; padding-left: 5px; }
