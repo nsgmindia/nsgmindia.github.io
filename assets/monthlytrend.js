@@ -106,6 +106,7 @@ function sum(a, fn) { return a.reduce((n, r) => n + fn(r), 0) }
 function periodInstalled(r, start, end) { return months.slice(start, end + 1).reduce((n, k) => n + (r.monthly[k] || 0), 0) }
 function asof(r, end) { return r.baseline + months.slice(0, end + 1).reduce((n, k) => n + (r.monthly[k] || 0), 0) }
 Chart.defaults.font.family = "'Montserrat', Arial, sans-serif";
+Chart.defaults.color = "#000";
 function chart(id, type, labels, sets, stacked = false, horizontal = false) {
 	if (charts[id]) charts[id].destroy();
 	var shadow = {
