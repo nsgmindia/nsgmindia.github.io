@@ -32,6 +32,7 @@ function openDiv(evt, divid) {
 	evt.currentTarget.className += " active";
 }
 document.getElementById("defaultOpen").click();
+$(function () { $('#mapIndia path').sort(() => Math.random()-0.5).each((i, el) => $(el).css('animation-delay',`${i*0.05}s`)); });
 $(document).ready(function() {
 	var dataOne = atob("aHR0cHM6Ly9zaGVldHMuZ29vZ2xlYXBpcy5jb20vdjQvc3ByZWFkc2hlZXRzLzFkSTV6ZWlXX1czdzhPNm5iMTNBanJDUjUxZnBucnVqbVJKeWpxWTh6Qlg4L3ZhbHVlcy9QaXZvdHM/YWx0PWpzb24mbWFqb3JEaW1lbnNpb249Y29sdW1ucyZrZXk9QUl6YVN5Qm9fbnpLeEZ3Y2Fta1BuTU1rTlB4OFpKclJqODUyVTZZ");
 	$.getJSON(dataOne, function (data) {
