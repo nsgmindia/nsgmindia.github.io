@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<!-- Google tag (gtag.js) -->
+	<script async src="https://www.googletagmanager.com/gtag/js?id=G-25CMSTL3K9"></script>
+	<script>
+		window.dataLayer = window.dataLayer || [];
+		function gtag(){dataLayer.push(arguments);}
+		gtag('js', new Date());
+		gtag('config', 'G-25CMSTL3K9', { 'cookie_domain': 'none', 'cookie_flags': 'SameSite=Lax;Secure' });
+	</script>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=1600">
+	<meta name="description" content="Smart Meter Monthly Installation Trend">
+	<link rel="icon" type="image/x-icon" href="assets/favicon.png">
+	<title>Smart Meter Monthly Trend</title>
+	<link rel="stylesheet" type="text/css" href="assets/monthlytrend.css">
+</head>
+<body>
+	<div id="popup">
+		<div class="box">
+			<div class="seablue"><img class="icon" src="assets/share.png">Share this Dashboard as URL</div>
+			<div class="url-container">
+				<input type="text" id="page-url" name="Copy URL" readonly>
+				<button id="copy" title="Copy URL"><img class="icon" src="assets/copy.png"></button>
+			</div>
+		</div>
+	</div>
+	<div class="flex-row">
+		<div class="header">⚡ Smart Meter Monthly Installation Trend ⚡<br><h4>Monthly Trend of Smart Meter Deployements</h4></div>
+		<div class="seablue" id="share"><img class="icon" src="assets/share.png"></div>
+	</div>
+	<main class="wrap">
+		<section class="filters">
+			<div class="field field-scheme">
+				<label for="scheme">SCHEME</label>
+				<select id="scheme">
+					<option value="">All Schemes</option>
+					<option value="RDSS">RDSS</option>
+					<option value="Non-RDSS">Non-RDSS</option>
+				</select>
+			</div>
+			<div class="field field-state">
+				<label for="state">STATE / UT</label>
+				<select id="state">
+					<option value="">All States</option>
+				</select>
+			</div>
+			<div class="field field-discom">
+				<label for="discom">DISCOM</label>
+				<select id="discom">
+					<option value="">All DISCOMs</option>						
+				</select>
+			</div>
+			<div class="field field-type">
+				<label for="type">METER TYPE</label>
+				<select id="type">
+					<option value="">All Meter Types</option>		
+				</select>
+			</div>
+			<div class="field field-quick">
+				<label for="quick">QUICK RANGE SELECTOR</label>
+				<select id="quick">
+					<option value="all">ALL</option>
+					<option value="3">Last 3 Months</option>
+					<option value="6">Last 6 Months</option>
+					<option value="9">Last 9 Months</option>
+					<option value="12">Last 12 Months</option>
+					<option value="fy">Current FY</option>
+					<option value="fy2024">FY 2024-25</option>
+					<option value="fy2025">FY 2025-26</option>
+					<option value="custom">Custom Range</option>
+				</select>
+			</div>
+			<div class="field field-from"><label for="from">FROM</label><input id="from" type="month"></div>
+			<div class="field field-to"><label for="to">TO</label><input id="to" type="month"></div>
+		</section>
+		<p id="sourceError" role="status" aria-live="polite"></p>
+		<section class="kpis">
+			<article><span>TOTAL SANCTIONED</span><strong id="kSanctioned">-</strong></article>
+			<article><span>TOTAL AWARDED</span><strong id="kAwarded">-</strong></article>
+			<article><span>INSTALLED</span><strong id="kInstalled">-</strong></article>
+			<article><span>PROGRESS (INSTALLED / AWARDED)</span><strong id="kRate">-</strong></article>
+		</section>
+		<section class="charts">
+			<article class="chart">
+				<h2>MONTHLY INSTALLATIONS</h2>
+				<div class="plot"><canvas id="monthly"></canvas></div>
+			</article>
+			<article class="chart">
+				<h2>CUMULATIVE INSTALLATIONS</h2>
+				<div class="plot"><canvas id="cumulative"></canvas></div>
+			</article>
+			<article class="chart">
+				<h2>RDSS vs NON-RDSS</h2>
+				<div class="plot"><canvas id="schemeChart"></canvas></div>
+			</article>
+			<article class="chart">
+				<h2>TOP 10 STATES / UT</h2>
+				<div class="plot rank"><canvas id="ranking"></canvas></div>
+			</article>
+		</section>
+		<section class="table-card">
+			<h2>STATE WISE SUMMARY</h2>
+			<div class="tablewrap">
+				<table class="state-summary">
+					<thead>
+						<tr>
+							<th data-k="state">State / UT ↕</th>
+							<th data-k="scheme">Scheme ↕</th>
+							<th data-k="sanctioned">Sanctioned ↕</th>
+							<th data-k="awarded">Awarded ↕</th>
+							<th data-k="Consumer">Installed Consumer Meters ↕</th>
+							<th data-k="DT">Installed DT Meters ↕</th>
+							<th data-k="Feeder">Installed Feeder Meters ↕</th>
+							<th data-k="installed">Total Installed Meters ↕</th>
+							<th data-k="rate">Progress (Installed / Awarded) ↕</th>
+						</tr>
+					</thead>
+					<tbody id="tbody"></tbody>
+					<tfoot id="totals"></tfoot>
+				</table>
+			</div>
+		</section>
+		<section class="footer">
+			<p>Data sourced from National Smart Grid Mission.&emsp;|&emsp;Verify data authenticity with NSGM.</p>
+			<p>Please reload the page in case of no data display.</p>
+			<p>Page Hits: <span id="vercount_value_site_pv">...</span></p>
+		</section>
+	</main>
+	<button id="backToTop" title="Go to top">↑</button>
+	<script type="text/javascript" src="assets/jquery-3.5.1.js"></script>
+	<script type="text/javascript" src="assets/chartjs-4.3.0.umd.min.js"></script>
+	<script defer type="text/javascript" src="assets/vercountone.js"></script>
+	<script type="text/javascript" src="assets/monthlytrend.js"></script>
+</body>
+</html>
