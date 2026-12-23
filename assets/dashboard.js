@@ -119,7 +119,7 @@ $(document).ready(function() {
 			$(text).attr({"x":$(this).attr('x'),"y":$(this).attr('y'),"text-anchor":"middle","dominant-baseline":"middle","font-size":"14","font-weight":"600","fill":color,"stroke":"none","stroke-width":"none","pointer-events":"none","user-select":"none"});
 			text.textContent = qtyText;
 			$('#mapIndia').append(text);
-			var delay = (Math.random() * 3).toFixed(2) + 's';
+			var delay = (Math.random()*1.2).toFixed(2) + 's';
 			$(this).add(text).removeClass('star-in');
 			void this.offsetWidth;
 			$(this).add(text).css('animation-delay', delay).addClass('star-in');
