@@ -1,6 +1,6 @@
 $(document).ready(function () {
 	var allowedTime = localStorage.getItem("allowPastData");
-	var isValid = allowedTime && (Date.now() - Number(allowedTime) < 1000);
+	var isValid = allowedTime && (Date.now() - Number(allowedTime) < 10000);
 	localStorage.removeItem("allowPastData");
 	if (isValid) { $("#redirect-overlay").hide(); $("#main-content").fadeIn(200); } else { $("#main-content").hide(); $("#redirect-overlay").css("display", "block").hide().fadeIn(200); setTimeout(function () { window.location.replace("/"); }, 5000); }
 });
