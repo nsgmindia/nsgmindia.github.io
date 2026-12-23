@@ -93,7 +93,8 @@ $(document).ready(function() {
 				type: "bar", responsive: true, maintainAspectRatio: false,
 				data: { datasets: [{label: "FY WISE", yAxisID: 'A', backgroundColor: '#58508d', data: yData[1], order: 2, barThickness: 5},{type: "line", label: "CUMULATIVE", fill: false, yAxisID: 'B', borderColor: '#ff7721', data: yData[2], order: 1}], labels: yData[0] },
 				options: {
-					plugins: {legend: { display: false }, title: { display: true, text: chartTitle, font: { size: 16, weight: 'bold'} }}, 
+					animation: { duration: 1000, easing: 'easeOutQuart', delay: (context) => { let d = 0; if (context.type === 'data' && context.mode === 'default') { d = context.dataIndex*50 + context.datasetIndex*20; } return d; } },
+					plugins: {legend: { display: false }, title: { display: true, text: chartTitle, font: { size: 16, weight: 'bold'} }},
 					scales: {
 						x: { grid: { display: false }, title: { display: false }, ticks: { autoSkip: false, maxRotation: 45, minRotation: 45 } },
 						A: { type: 'linear', position: 'left', title: { color: '#58508d', display: true, text: 'FY WISE' }, ticks: { color: '#58508d', autoSkip: true, callback: function(value, index, array) { return (value > 9999999) ? value/10000000 + 'Cr' : (value > 100000) ? value/100000 + 'L' : value/1000 +'K'; } } },
