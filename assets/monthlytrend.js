@@ -166,6 +166,20 @@ function chart(id, type, labels, sets, stacked = false, horizontal = false) {
 		}
 	});
 }
+function animateKpi(selector, target) {
+    const $el = $(selector);
+    $el.stop(true, true);
+    const previous = $el.data('counterValue');
+    const from = Number.isFinite(previous) ? previous : 0;
+    const to = Number(target) || 0;
+    $el.data('counterValue', to);
+    $({ value: from }).animate({ value: to }, {
+        duration: 1000,
+        easing: 'swing',
+        step: function(now) { $el.text(fmt(Math.round(now))); },
+        complete: function() { $el.text(fmt(to)); }
+    });
+}
 function update() {
 	if (!data.length) return;
 	let a = months.indexOf($('#from').val()), b = months.indexOf($('#to').val());
@@ -174,11 +188,10 @@ function update() {
 	var includeBaseline = $('#quick').val() === 'all' && a === 0 && b === months.length - 1;
 	var selectedInstalled = r => periodInstalled(r, a, b) + (includeBaseline ? r.baseline : 0);
 	var rows = filtered(), awarded = sum(rows, r => r.awarded), installed = sum(rows, selectedInstalled);
-	$('#kSanctioned').text(fmt(sum(rows, r => r.sanctioned)));
-	$('#kAwarded').text(fmt(awarded));
-	$('#kInstalled').text(fmt(installed));
+	animateKpi('#kSanctioned', sum(rows, r => r.sanctioned));
+	animateKpi('#kAwarded', awarded);
+	animateKpi('#kInstalled', installed);
 	$('#kRate').text(awarded ? (installed / awarded * 100).toFixed(1) + '%' : 'N/A');
-	$('.count').each(function() { $(this).prop('Counter',0).animate({Counter:$(this).text()},{duration:2000,easing:'swing',step:(now)=>{$(this).text(Math.ceil(now).toLocaleString('en-IN'));}}); });
 	var keys = months.slice(a, b + 1), labels = keys.map(k => new Date(k + '-01T00:00:00').toLocaleString('en-GB', { month: 'short', year: '2-digit' }));
 	chart('monthly', 'bar', labels, types.map(t => ({ label: t, data: keys.map(k => sum(rows.filter(r => r.type === t), r => r.monthly[k] || 0)), backgroundColor: palette[t] })), true);
 	chart('cumulative', 'line', labels, [{
@@ -265,6 +278,7 @@ function clearDashboard(message) {
     Object.values(charts).forEach(c => c.destroy());
     charts = {};
     $('#tbody,#totals').empty();
+    $('#kSanctioned,#kAwarded,#kInstalled').stop(true, true).removeData('counterValue');
     $('#kSanctioned,#kAwarded,#kInstalled,#kRate').text('-');
     // Scheme options are fixed in HTML; never remove them.
     $('#scheme').val('');
