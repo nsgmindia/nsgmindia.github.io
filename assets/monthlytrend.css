@@ -32,7 +32,7 @@ button { display: inline-flex; align-items: center; padding: 5px; border: 1px so
 .filters:hover, .kpis article:hover, .chart:hover, .table-card:hover, .footer:hover { transform: translateY(-4px); }
 .table-card { margin-top: 14px; }
 .tablewrap { overflow: visible; }
-.state-summary { border-collapse: separate; border-spacing: 0; width: 100%; font-size: 12px; }
+.state-summary { border-collapse: separate; border-spacing: 0; width: 100%; font-size: 14px; }
 .state-summary th, .state-summary td { padding: 10px; border-bottom: 1px solid #e2e9ed; white-space: nowrap; text-align: center; }
 .state-summary th:nth-child(-n+2), .state-summary td:nth-child(-n+2) { text-align: left; }
 .state-summary thead th { position: sticky; top: 0; background: #243e57; color: white; z-index: 3; cursor: pointer; padding: 10px; }
