@@ -178,7 +178,7 @@ function update() {
 	$('#kAwarded').text(fmt(awarded));
 	$('#kInstalled').text(fmt(installed));
 	$('#kRate').text(awarded ? (installed / awarded * 100).toFixed(1) + '%' : 'N/A');
-	$('.Count').each(function() { $(this).prop('Counter',0).animate({Counter:$(this).text()},{duration:2000,easing:'swing',step:(now)=>{$(this).text(Math.ceil(now).toLocaleString('en-IN'));}}); });
+	$('.count').each(function() { $(this).prop('Counter',0).animate({Counter:$(this).text()},{duration:2000,easing:'swing',step:(now)=>{$(this).text(Math.ceil(now).toLocaleString('en-IN'));}}); });
 	var keys = months.slice(a, b + 1), labels = keys.map(k => new Date(k + '-01T00:00:00').toLocaleString('en-GB', { month: 'short', year: '2-digit' }));
 	chart('monthly', 'bar', labels, types.map(t => ({ label: t, data: keys.map(k => sum(rows.filter(r => r.type === t), r => r.monthly[k] || 0)), backgroundColor: palette[t] })), true);
 	chart('cumulative', 'line', labels, [{
