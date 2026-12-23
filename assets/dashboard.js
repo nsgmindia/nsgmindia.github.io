@@ -93,7 +93,7 @@ $(document).ready(function() {
 				type: "bar", responsive: true, maintainAspectRatio: false,
 				data: { datasets: [{label: "FY WISE", yAxisID: 'A', backgroundColor: '#58508d', data: yData[1], order: 2, barThickness: 5},{type: "line", label: "CUMULATIVE", fill: false, yAxisID: 'B', borderColor: '#ff7721', data: yData[2], order: 1}], labels: yData[0] },
 				options: {
-					animation: { duration: 1000, easing: 'easeOutQuart', delay: (context) => { let d = 0; if (context.type === 'data' && context.mode === 'default') { d = context.dataIndex*50 + context.datasetIndex*20; } return d; } },
+					animation: { duration: 1000, easing: 'easeOutQuart', delay: (context) => { let d = 0; if (context.type === 'data' && context.mode === 'default') { d = context.dataIndex*100 + context.datasetIndex*50; } return d; } },
 					plugins: {legend: { display: false }, title: { display: true, text: chartTitle, font: { size: 16, weight: 'bold'} }},
 					scales: {
 						x: { grid: { display: false }, title: { display: false }, ticks: { autoSkip: false, maxRotation: 45, minRotation: 45 } },
