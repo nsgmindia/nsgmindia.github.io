@@ -32,7 +32,7 @@ function openDiv(evt, divid) {
 	evt.currentTarget.className += " active";
 }
 document.getElementById("defaultOpen").click();
-$(function () { $('#mapIndia path').sort(() => Math.random()-0.5).each((i, el) => $(el).css('animation-delay',`${i*0.05}s`)); });
+// $(function () { $('#mapIndia path').sort(() => Math.random()-0.5).each((i, el) => $(el).css('animation-delay',`${i*0.05}s`)); });
 $(document).ready(function() {
 	var dataOne = atob("aHR0cHM6Ly9zaGVldHMuZ29vZ2xlYXBpcy5jb20vdjQvc3ByZWFkc2hlZXRzLzFkSTV6ZWlXX1czdzhPNm5iMTNBanJDUjUxZnBucnVqbVJKeWpxWTh6Qlg4L3ZhbHVlcy9QaXZvdHM/YWx0PWpzb24mbWFqb3JEaW1lbnNpb249Y29sdW1ucyZrZXk9QUl6YVN5Qm9fbnpLeEZ3Y2Fta1BuTU1rTlB4OFpKclJqODUyVTZZ");
 	$.getJSON(dataOne, function (data) {
@@ -104,14 +104,12 @@ $(document).ready(function() {
 		}
 		var stateTotal = [data[18].slice(3,-1)];
 		stateTotal.push(data[30].slice(3,-1).map((ele)=>{return intVal(ele)}));
+		var outsideStates = ["Goa", "Sikkim", "Tripura", "Mizoram", "Manipur", "Nagaland", "Meghalaya", "Keralam", "Puducherry"];
+		var insideStates = ["Delhi", "Chandigarh"];
 		$('path').each(function() {
 			var val = intVal(stateTotal[1][stateTotal[0].indexOf($(this).attr('title'))]);
 			var color = (val<=0)?'#ffffff':(val<100000)?'#fbf2c4':(val<500000)?'#ffc15d':(val<1000000)?'#eb99ad':(val<2000000)?'#369acc':(val<5000000)?'#9b92b5':(val<10000000)?'#667762':'#003f5c';
 			$(this).css('fill', color);
-		});
-		var outsideStates = ["Goa", "Sikkim", "Tripura", "Mizoram", "Manipur", "Nagaland", "Meghalaya", "Keralam", "Puducherry"];
-		var insideStates = ["Delhi", "Chandigarh"];
-		$('path').each(function() {
 			var stateName = $(this).attr('title');
 			var index = stateTotal[0].indexOf(stateName);
 			var qty = stateTotal[1][index] || 0;
@@ -121,6 +119,8 @@ $(document).ready(function() {
 			$(text).attr({"x":$(this).attr('x'),"y":$(this).attr('y'),"text-anchor":"middle","dominant-baseline":"middle","font-size":"14","font-weight":"600","fill":color,"stroke":"none","stroke-width":"none","pointer-events":"none","user-select":"none"});
 			text.textContent = qtyText;
 			$('#mapIndia').append(text);
+			var delay = (Math.random() * 3).toFixed(2) + 's';
+			$(path).add(text).css('animation-delay', delay);
 		});
 		var stateData = [data[18].slice(3,-1)];
 		[19,20,21,22,23,24,25,26,27].forEach(idx => { stateData.push(data[idx].slice(3,-1).map((ele)=>{return intVal(ele)})); });
