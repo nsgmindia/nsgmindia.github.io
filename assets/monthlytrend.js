@@ -146,7 +146,7 @@ function chart(id, type, labels, sets, stacked = false, horizontal = false) {
 			responsive: true,
 			maintainAspectRatio: false,
 			indexAxis: horizontal ? 'y' : 'x',
-			animation: { duration: 2000, easing: 'easeOutQuart', delay: (context) => { let d = 0; if (context.type === 'data' && context.mode === 'default') { d = context.dataIndex*100 + context.datasetIndex*50; } return d; } },
+			animation: { duration: 1000, easing: 'easeOutQuart', delay: (context) => { let d = 0; if (context.type === 'data' && context.mode === 'default') { d = context.dataIndex*50 + context.datasetIndex*20; } return d; } },
 			interaction: { mode: stacked ? 'index' : 'nearest', intersect: false },
 			hover: { mode: stacked ? 'index' : 'nearest', intersect: false },
 			onHover: (e, els, c) => c.canvas.style.cursor = els.length ? 'pointer' : 'default',
@@ -174,7 +174,7 @@ function animateKpi(selector, target) {
     const to = Number(target) || 0;
     $el.data('counterValue', to);
     $({ value: from }).animate({ value: to }, {
-        duration: 1000,
+        duration: 2000,
         easing: 'swing',
         step: function(now) { $el.text(fmt(Math.round(now))); },
         complete: function() { $el.text(fmt(to)); }
