@@ -106,7 +106,7 @@ $(document).ready(function() {
 		stateTotal.push(data[30].slice(3,-1).map((ele)=>{return intVal(ele)}));
 		var outsideStates = ["Goa", "Sikkim", "Tripura", "Mizoram", "Manipur", "Nagaland", "Meghalaya", "Keralam", "Puducherry"];
 		var insideStates = ["Delhi", "Chandigarh"];
-		$('path').each(function() {
+		$("#mapIndia path").each(function() {
 			var val = intVal(stateTotal[1][stateTotal[0].indexOf($(this).attr('title'))]);
 			var color = (val<=0)?'#ffffff':(val<100000)?'#fbf2c4':(val<500000)?'#ffc15d':(val<1000000)?'#eb99ad':(val<2000000)?'#369acc':(val<5000000)?'#9b92b5':(val<10000000)?'#667762':'#003f5c';
 			$(this).css('fill', color);
@@ -120,7 +120,7 @@ $(document).ready(function() {
 			text.textContent = qtyText;
 			$('#mapIndia').append(text);
 			var delay = (Math.random() * 3).toFixed(2) + 's';
-			$(path).add(text).css('animation-delay', delay);
+			$(this).add(text).css('animation-delay', delay);
 		});
 		var stateData = [data[18].slice(3,-1)];
 		[19,20,21,22,23,24,25,26,27].forEach(idx => { stateData.push(data[idx].slice(3,-1).map((ele)=>{return intVal(ele)})); });
