@@ -145,7 +145,7 @@ function chart(id, type, labels, sets, stacked = false, horizontal = false) {
 			responsive: true,
 			maintainAspectRatio: false,
 			indexAxis: horizontal ? 'y' : 'x',
-			animation: { duration: 2000, easing: 'easeOutQuart', delay: (context) => { let d = 0; if (context.type === 'data' && context.mode === 'default') { d = context.dataIndex*100 + context.datasetIndex*50; } return delay; } },
+			animation: { duration: 2000, easing: 'easeOutQuart', delay: (context) => { let d = 0; if (context.type === 'data' && context.mode === 'default') { d = context.dataIndex*100 + context.datasetIndex*50; } return d; } },
 			interaction: { mode: stacked ? 'index' : 'nearest', intersect: false },
 			hover: { mode: stacked ? 'index' : 'nearest', intersect: false },
 			onHover: (e, els, c) => c.canvas.style.cursor = els.length ? 'pointer' : 'default',
