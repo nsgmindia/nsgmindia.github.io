@@ -69,9 +69,9 @@ function parseSource(text) {
 		});
 	}
 	var keys = [...monthSet].sort();
-	if (!records.length) throw Error('No valid Consumer, DT or Feeder records found. Check the source.');
-	if (bad) throw Error(`${bad} malformed data rows detected. Data loading error.`);
-	if (!keys.length) throw Error('No month columns detected.');
+	if (!records.length) throw Error("No valid Consumer, DT or Feeder records found.");
+	if (bad) throw Error(bad + " malformed data rows detected. Data loading error.");
+	if (!keys.length) throw Error("No month columns detected.");
 	return { records, keys };
 }
 function setSource(text) {
@@ -195,7 +195,7 @@ function update() {
 	animateKpi('#kAwarded', awarded);
 	animateKpi('#kInstalled', installed);
 	$('#kRate').text(awarded ? (installed / awarded * 100).toFixed(1) + '%' : 'N/A');
-	var keys = months.slice(a, b + 1), labels = keys.map(k => new Date(k + '-01T00:00:00').toLocaleString('en-GB', { month: 'short', year: '2-digit' }));
+	var keys = months.slice(a, b + 1), monthNames = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'], labels = keys.map(k => { var parts = k.split('-'); return monthNames[Number(parts[1]) - 1] + ' ' + parts[0]; });
 	chart('monthly', 'bar', labels, types.map(t => ({ label: t, data: keys.map(k => sum(rows.filter(r => r.type === t), r => r.monthly[k] || 0)), backgroundColor: palette[t] })), true);
 	chart('cumulative', 'line', labels, [{
 		label: 'Installed',
