@@ -7,9 +7,9 @@ $("#copy").click(function(){
 	navigator.clipboard.writeText(urlText).then(function() { $("#copy img").attr('src', 'assets/tick.png'); setTimeout(function(){ $("#copy img").attr('src', 'assets/copy.png'); }, 2000);	});
 });
 function sheetsValuesToCSV(values) {
-    if (!Array.isArray(values)) throw new Error('Google Sheets response has no values array.');
-    var quote = value => '"' + String(value == null ? '' : value).replace(/"/g, '""') + '"';
-    return values.map(row => (Array.isArray(row) ? row : []).map(quote).join(',')).join('\r\n');
+	if (!Array.isArray(values)) throw new Error('Google Sheets response has no values array.');
+	var quote = value => '"' + String(value == null ? '' : value).replace(/"/g, '""') + '"';
+	return values.map(row => (Array.isArray(row) ? row : []).map(quote).join(',')).join('\r\n');
 }
 var fmt = n => new Intl.NumberFormat('en-IN', { maximumFractionDigits: 0 }).format(n || 0);
 var compact = n => Math.abs(n) >= 1e7 ? (n / 1e7).toFixed(1) + ' Cr' : Math.abs(n) >= 1e5 ? (n / 1e5).toFixed(1) + ' L' : fmt(n);
@@ -47,6 +47,8 @@ function parseSource(text) {
 		var h = cells.map(x => x.toLowerCase().replace(/[^a-z0-9]/g, ''));
 		if (['stateut', 'discom', 'type', 'sanctioned', 'awarded'].every(k => h.includes(k))) {
 			pos = Object.fromEntries(cols.map(k => [k, h.indexOf(k)]));
+			pos.uptomar24 = h.findIndex(k => /^uptomar(?:20)?24$/.test(k));
+			if (pos.uptomar24 < 0) throw Error('Historical baseline column (Upto Mar 2024) is missing.');
 			pos.dates = cells.map((x, i) => [normalizeMonth(x), i]).filter(([k]) => k);
 			continue;
 		}
@@ -168,18 +170,18 @@ function chart(id, type, labels, sets, stacked = false, horizontal = false) {
 	});
 }
 function animateKpi(selector, target) {
-    const $el = $(selector);
-    $el.stop(true, true);
-    const previous = $el.data('counterValue');
-    const from = Number.isFinite(previous) ? previous : 0;
-    const to = Number(target) || 0;
-    $el.data('counterValue', to);
-    $({ value: from }).animate({ value: to }, {
-        duration: 2000,
-        easing: 'swing',
-        step: function(now) { $el.text(fmt(Math.round(now))); },
-        complete: function() { $el.text(fmt(to)); }
-    });
+	const $el = $(selector);
+	$el.stop(true, true);
+	const previous = $el.data('counterValue');
+	const from = Number.isFinite(previous) ? previous : 0;
+	const to = Number(target) || 0;
+	$el.data('counterValue', to);
+	$({ value: from }).animate({ value: to }, {
+		duration: 2000,
+		easing: 'swing',
+		step: function(now) { $el.text(fmt(Math.round(now))); },
+		complete: function() { $el.text(fmt(to)); }
+	});
 }
 function update() {
 	if (!data.length) return;
@@ -273,42 +275,42 @@ function applyQuick() {
 	update();
 }
 function clearDashboard(message) {
-    data = [];
-    months = [];
-    window.tableRows = [];
-    Object.values(charts).forEach(c => c.destroy());
-    charts = {};
-    $('#tbody,#totals').empty();
-    $('#kSanctioned,#kAwarded,#kInstalled').stop(true, true).removeData('counterValue');
-    $('#kSanctioned,#kAwarded,#kInstalled,#kRate').text('-');
-    // Scheme options are fixed in HTML; never remove them.
-    $('#scheme').val('');
-    $('#state,#discom,#type').empty();
-    $('#from,#to').val('').removeAttr('min max');
-    $('#quick').val('all');
-    $('#sourceError').text(message || '');
+	data = [];
+	months = [];
+	window.tableRows = [];
+	Object.values(charts).forEach(c => c.destroy());
+	charts = {};
+	$('#tbody,#totals').empty();
+	$('#kSanctioned,#kAwarded,#kInstalled').stop(true, true).removeData('counterValue');
+	$('#kSanctioned,#kAwarded,#kInstalled,#kRate').text('-');
+	// Scheme options are fixed in HTML; never remove them.
+	$('#scheme').val('');
+	$('#state,#discom,#type').empty();
+	$('#from,#to').val('').removeAttr('min max');
+	$('#quick').val('all');
+	$('#sourceError').text(message || '');
 }
 function refresh() {
-    clearDashboard('Loading data...');
-    $.ajax({
-        url: atob("aHR0cHM6Ly9zaGVldHMuZ29vZ2xlYXBpcy5jb20vdjQvc3ByZWFkc2hlZXRzLzFkSTV6ZWlXX1czdzhPNm5iMTNBanJDUjUxZnBucnVqbVJKeWpxWTh6Qlg4L3ZhbHVlcy9Nb250aGx5"),
-        method: 'GET',
-        data: { alt: 'json', majorDimension: 'ROWS', key: atob("QUl6YVN5Qm9fbnpLeEZ3Y2Fta1BuTU1rTlB4OFpKclJqODUyVTZZ") },
-        dataType: 'json',
-        cache: false,
-        timeout: 20000
-    })
-    .done(response => {
-        try {
-            setSource(sheetsValuesToCSV(response.values));
-            $('#sourceError').text('');
-        } catch (e) {
-            clearDashboard('Unable to display data: ' + e.message);
-        }
-    })
-    .fail((xhr, status) => {
-        clearDashboard('Unable to load Google Sheets API (' + status + ', HTTP ' + xhr.status + '). No data displayed.');
-    });
+	clearDashboard('Loading data...');
+	$.ajax({
+		url: atob("aHR0cHM6Ly9zaGVldHMuZ29vZ2xlYXBpcy5jb20vdjQvc3ByZWFkc2hlZXRzLzFkSTV6ZWlXX1czdzhPNm5iMTNBanJDUjUxZnBucnVqbVJKeWpxWTh6Qlg4L3ZhbHVlcy9Nb250aGx5"),
+		method: 'GET',
+		data: { alt: 'json', majorDimension: 'ROWS', key: atob("QUl6YVN5Qm9fbnpLeEZ3Y2Fta1BuTU1rTlB4OFpKclJqODUyVTZZ") },
+		dataType: 'json',
+		cache: false,
+		timeout: 20000
+	})
+	.done(response => {
+		try {
+			setSource(sheetsValuesToCSV(response.values));
+			$('#sourceError').text('');
+		} catch (e) {
+			clearDashboard('Unable to display data: ' + e.message);
+		}
+	})
+	.fail((xhr, status) => {
+		clearDashboard('Unable to load Google Sheets API (' + status + ', HTTP ' + xhr.status + '). No data displayed.');
+	});
 }
 
 $(function() {
